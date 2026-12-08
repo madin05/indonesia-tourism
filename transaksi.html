@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transaksi &amp; Reservasi Wisata | Indonesian Tourism</title>
+  <meta name="description" content="Halaman transaksi wisatawan Indonesian Tourism untuk memesan paket wisata maupun kamar hotel favorit dengan kalkulasi biaya otomatis.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav-bar" aria-label="Navigasi Utama">
+        <a href="index.html" class="brand-mark">
+          <img src="assets/logo-color.png" alt="Indonesia Tourism" class="brand-logo brand-logo--color">
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="kebudayaan.html">Kebudayaan</a></li>
+          <li><a href="wisata.html">Tempat Wisata</a></li>
+          <li><a href="hotel.html">Hotel</a></li>
+          <li><a href="transaksi.html" class="nav-cta is-active" aria-current="page">Reservasi</a></li>
+        </ul>
+
+        <button
+          type="button"
+          id="hamburger-btn"
+          class="hamburger-btn"
+          aria-label="Buka menu navigasi"
+          aria-expanded="false"
+          aria-controls="mobile-nav">
+          <span class="hamburger-lines" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </nav>
+    </div>
+
+    <div id="mobile-nav" class="mobile-nav">
+      <ul>
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="kebudayaan.html">Kebudayaan</a></li>
+        <li><a href="wisata.html">Tempat Wisata</a></li>
+        <li><a href="hotel.html">Hotel</a></li>
+        <li><a href="transaksi.html" class="nav-cta is-active" aria-current="page">Reservasi Wisata</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner no-print">
+      <div class="container">
+        <h1>Transaksi &amp; Reservasi Wisatawan</h1>
+        <p>
+          Lengkapi formulir pemesanan di bawah ini untuk memproses reservasi paket wisata atau kamar hotel pilihan Anda.
+          Rincian harga dan pajak dihitung otomatis oleh sistem.
+        </p>
+      </div>
+    </section>
+
+    <section class="section-band section-band--pattern">
+      <div class="container transaction-layout">
+        <!-- Left: Booking Form -->
+        <div class="panel-card no-print">
+          <h2>Formulir Pemesanan</h2>
+
+          <div
+            id="form-error-summary"
+            class="state-panel state-panel--error"
+            role="alert"
+            style="display: none; margin-bottom: 1.25rem;">
+          </div>
+
+          <form id="transaction-form" novalidate>
+            <div class="form-grid">
+              <div class="form-grid form-grid--2">
+                <div class="form-field">
+                  <label for="service-type">Jenis Layanan</label>
+                  <select id="service-type" class="select-control">
+                    <option value="wisata">Paket Tempat Wisata</option>
+                    <option value="hotel">Reservasi Kamar Hotel</option>
+                  </select>
+                </div>
+
+                <div class="form-field">
+                  <label for="service-item">Pilihan Tujuan / Hotel</label>
+                  <select id="service-item" class="select-control"></select>
+                </div>
+              </div>
+
+              <div class="form-grid form-grid--2">
+                <div class="form-field">
+                  <label for="travel-date">Tanggal Kunjungan / Check-in</label>
+                  <input type="date" id="travel-date" class="input-control" required>
+                </div>
+
+                <div class="form-field">
+                  <label for="duration-qty" id="duration-label">Durasi Hari Wisata</label>
+                  <input type="number" id="duration-qty" class="input-control" min="1" max="30" value="1" required>
+                </div>
+              </div>
+
+              <div class="form-grid form-grid--2">
+                <div class="form-field">
+                  <label for="guest-count">Jumlah Wisatawan / Tamu</label>
+                  <input type="number" id="guest-count" class="input-control" min="1" max="20" value="2" required>
+                </div>
+
+                <div class="form-field">
+                  <label for="payment-method">Metode Pembayaran</label>
+                  <select id="payment-method" class="select-control">
+                    <option value="Transfer Bank (Virtual Account)">Transfer Bank (Virtual Account)</option>
+                    <option value="QRIS">QRIS</option>
+                    <option value="Kartu Kredit / Debit">Kartu Kredit / Debit</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <span style="font-weight: 600; font-size: 0.92rem;">Layanan Tambahan (Opsional)</span>
+                <label class="checkbox-row" for="addon-transfer">
+                  <input type="checkbox" id="addon-transfer">
+                  <span><strong>Antar-Jemput Bandara</strong> (+Rp 350.000)</span>
+                </label>
+                <label class="checkbox-row" for="addon-guide">
+                  <input type="checkbox" id="addon-guide">
+                  <span><strong>Pemandu Wisata Lokal</strong> (+Rp 450.000)</span>
+                </label>
+              </div>
+
+              <hr style="border: 0; border-top: 1px solid #D9D6CC; margin: 0.2rem 0;">
+
+              <div class="form-field">
+                <label for="customer-name">Nama Lengkap Pemesan</label>
+                <input
+                  type="text"
+                  id="customer-name"
+                  class="input-control"
+                  placeholder="Nama lengkap Anda"
+                  required>
+              </div>
+
+              <div class="form-grid form-grid--2">
+                <div class="form-field">
+                  <label for="customer-email">Alamat Email</label>
+                  <input
+                    type="email"
+                    id="customer-email"
+                    class="input-control"
+                    placeholder="nama@email.com"
+                    required>
+                </div>
+
+                <div class="form-field">
+                  <label for="customer-phone">Nomor WhatsApp / Telepon</label>
+                  <input
+                    type="tel"
+                    id="customer-phone"
+                    class="input-control"
+                    placeholder="+62 812 3456 7890"
+                    required>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="customer-notes">Catatan Khusus (Opsional)</label>
+                <textarea
+                  id="customer-notes"
+                  class="input-control"
+                  rows="3"
+                  placeholder="Catatan tambahan (opsional)..."></textarea>
+              </div>
+
+              <div>
+                <button type="submit" id="submit-transaction-btn" class="btn btn-primary" style="width: 100%;">
+                  Proses Transaksi Sekarang
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Right: Live Price Summary & History -->
+        <aside class="no-print" style="display: flex; flex-direction: column; gap: 1.5rem;">
+          <div class="panel-card">
+            <h3 style="margin-bottom: 0.25rem;">Ringkasan Biaya</h3>
+
+            <div class="summary-rows">
+              <div class="summary-row">
+                <span>Pilihan</span>
+                <strong id="sum-item" style="text-align: right;">-</strong>
+              </div>
+              <div class="summary-row">
+                <span>Biaya Dasar</span>
+                <span id="sum-base">Rp 0</span>
+              </div>
+              <div class="summary-row">
+                <span>Layanan Tambahan</span>
+                <span id="sum-addon">Rp 0</span>
+              </div>
+              <div class="summary-row">
+                <span>Pajak Layanan (11%)</span>
+                <span id="sum-tax">Rp 0</span>
+              </div>
+            </div>
+
+            <div class="summary-total">
+              <span>Total Estimasi</span>
+              <span id="sum-total">Rp 0</span>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+              <h3 style="margin-bottom: 0;">Riwayat Transaksi</h3>
+              <button type="button" id="clear-history-btn" class="btn btn-outline" style="min-height: 36px; padding: 0.3rem 0.75rem; font-size: 0.82rem;">
+                Bersihkan
+              </button>
+            </div>
+            <div id="transaction-history"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Receipt Center Modal -->
+  <div id="receipt-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="receipt-modal-title" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-dialog__body" id="receipt-container"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="assets/logo-white.png" alt="Indonesia Tourism" class="footer-logo">
+          <p>
+            Portal informasi kebudayaan etnik, destinasi wisata terbaik, daftar hotel favorit, dan pemesanan perjalanan di Indonesia.
+          </p>
+        </div>
+
+        <ul class="footer-links" aria-label="Tautan Halaman">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="kebudayaan.html">Kebudayaan</a></li>
+          <li><a href="wisata.html">Tempat Wisata</a></li>
+          <li><a href="hotel.html">Hotel</a></li>
+          <li><a href="transaksi.html">Reservasi</a></li>
+        </ul>
+      </div>
+      <div class="footer-bottom">
+        Indonesian Tourism &middot; 
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/transaksi.js"></script>
+</body>
+</html>

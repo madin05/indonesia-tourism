@@ -1,0 +1,105 @@
+/* ==========================================================================
+   Indonesian Tourism - Scenic Closing & Footer
+   ========================================================================== */
+
+.scenic-closing {
+  position: relative;
+  background-color: #163B44;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(22, 59, 68, 0.84) 0%,
+      rgba(22, 59, 68, 0.68) 42%,
+      rgba(19, 49, 57, 0.92) 85%,
+      #133139 100%
+    ),
+    url('https://images.unsplash.com/photo-1657788405193-c2039edaad6b?auto=format&fit=crop&w=1600&q=80');
+  background-size: cover;
+  background-position: center 45%;
+  color: #F8F7F3;
+}
+
+.scenic-closing .scenic-closing__cta {
+  background-color: transparent;
+  padding: 4rem 0 2.25rem;
+}
+
+.site-footer {
+  background-color: #163B44;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(22, 59, 68, 0.84) 0%,
+      rgba(19, 49, 57, 0.92) 75%,
+      #133139 100%
+    ),
+    url('https://images.unsplash.com/photo-1657788405193-c2039edaad6b?auto=format&fit=crop&w=1600&q=80');
+  background-size: cover;
+  background-position: center 55%;
+  color: #DCE8EA;
+  padding: 3rem 0 2rem;
+}
+
+.site-footer--transparent {
+  background-color: transparent;
+  background-image: none;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid rgba(220, 232, 234, 0.22);
+}
+
+.footer-logo {
+  height: 44px;
+  width: auto;
+  display: block;
+  margin-bottom: 0.85rem;
+}
+
+.footer-brand p {
+  color: #DCE8EA;
+  max-width: 44ch;
+}
+
+.footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.35rem;
+}
+
+.footer-links a {
+  color: #F8F7F3;
+  font-weight: 500;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.footer-links a:hover {
+  color: #E5D3BE;
+}
+
+.footer-bottom {
+  padding-top: 1.25rem;
+  font-size: 0.88rem;
+  color: #C7D9DD;
+}
+
+@media (min-width: 760px) {
+  .footer-grid {
+    grid-template-columns: 1fr auto;
+    align-items: start;
+  }
+
+  .footer-links {
+    justify-content: flex-end;
+  }
+}

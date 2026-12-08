@@ -1,0 +1,161 @@
+.transaction-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .transaction-layout {
+    grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+  }
+}
+
+.panel-card {
+  min-width: 0;
+  background-color: #FFFFFF;
+  border: 1px solid #D9D6CC;
+  border-radius: 12px;
+  padding: 1.65rem;
+}
+
+.panel-card h2 {
+  font-size: 1.45rem;
+  margin-bottom: 1.15rem;
+}
+
+.panel-card h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.75rem;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.15rem;
+  min-width: 0;
+}
+
+@media (min-width: 600px) {
+  .form-grid--2 {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.form-field .input-control,
+.form-field .select-control {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.form-field label {
+  font-weight: 500;
+  font-size: 0.92rem;
+  color: #1d2d32;
+}
+
+.field-hint {
+  font-size: 0.82rem;
+  color: #4a5f65;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid #D9D6CC;
+  border-radius: 6px;
+  background-color: #F8F7F3;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.checkbox-row input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  flex-shrink: 0;
+  accent-color: #1E4D58;
+}
+
+.summary-rows {
+  font-family: "SF Pro Text", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Plus Jakarta Sans", sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0.75rem 0 1rem;
+  padding: 0.95rem 0;
+  border-top: 1px solid #D9D6CC;
+  border-bottom: 1px solid #D9D6CC;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  font-size: 0.93rem;
+}
+
+.summary-row > span:last-child,
+.summary-total > span:last-child {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.summary-total {
+  font-family: "SF Pro Text", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Plus Jakarta Sans", sans-serif;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: #1E4D58;
+}
+
+.state-panel--compact {
+  padding: 1.25rem 1rem;
+  font-size: 0.9rem;
+}
+
+.receipt-box {
+  font-family: "SF Pro Text", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Plus Jakarta Sans", sans-serif;
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  background-color: #e4f0ec;
+  border: 1px solid #9fc3b4;
+  border-radius: 12px;
+}
+
+.receipt-box h3 {
+  font-family: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Plus Jakarta Sans", sans-serif;
+  font-weight: 600;
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  margin-top: 1rem;
+}
+
+.history-item {
+  font-family: "SF Pro Text", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Plus Jakarta Sans", sans-serif;
+  padding: 1rem;
+  border: 1px solid #d9d6cc;
+  border-radius: 6px;
+  background-color: #f8f7f3;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}

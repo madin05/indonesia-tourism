@@ -1,0 +1,293 @@
+.hotel-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.hotel-item {
+  display: grid;
+  grid-template-columns: 1fr;
+  background-color: #ffffff;
+  border: 1px solid #d9d6cc;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.hotel-item__media {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: #dce8ea;
+}
+
+.hotel-item__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hotel-item__body {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.hotel-item__top {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.facility-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.facility-list li {
+  font-size: 0.85rem;
+  padding: 0.25rem 0.65rem;
+  background-color: #efece4;
+  color: #1d2d32;
+  border-radius: 4px;
+  border: 1px solid #d9d6cc;
+}
+
+.hotel-info-box {
+  font-family: "SF Pro Text", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Plus Jakarta Sans", sans-serif;
+  background-color: #f8f7f3;
+  border: 1px solid #d9d6cc;
+  border-radius: 6px;
+  padding: 0.85rem 1rem;
+  font-size: 0.9rem;
+  color: #4a5f65;
+}
+
+.hotel-item__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid #d9d6cc;
+}
+
+@media (min-width: 820px) {
+  .hotel-item {
+    grid-template-columns: 360px 1fr;
+  }
+
+  .hotel-item__media {
+    aspect-ratio: auto;
+    min-height: 280px;
+    height: 100%;
+  }
+
+  .hotel-item__top {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+}
+
+/* Filter Toolbar & Controls */
+.filter-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  padding: 1.15rem;
+  background-color: #ffffff;
+  border: 1px solid #d9d6cc;
+  border-radius: 12px;
+}
+
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.filter-btn {
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border: 1px solid #d9d6cc;
+  border-radius: 6px;
+  background-color: #f8f7f3;
+  color: #1d2d32;
+  font-family:
+    "Plus Jakarta Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.filter-btn:hover {
+  background-color: #dce8ea;
+  border-color: #3a7682;
+}
+
+.filter-btn.is-active {
+  background-color: #1e4d58;
+  border-color: #1e4d58;
+  color: #ffffff;
+}
+
+.search-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.input-control,
+.select-control {
+  min-height: 44px;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid #d9d6cc;
+  border-radius: 6px;
+  background-color: #f8f7f3;
+  color: #1d2d32;
+  font-family:
+    "Plus Jakarta Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  font-size: 0.95rem;
+}
+
+.input-control:focus,
+.select-control:focus {
+  outline: 2px solid #3a7682;
+  outline-offset: 1px;
+  background-color: #ffffff;
+}
+
+@media (min-width: 820px) {
+  .filter-toolbar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+/* States & Modal */
+.state-panel {
+  padding: 2rem;
+  border-radius: 12px;
+  border: 1px dashed #d9d6cc;
+  background-color: #ffffff;
+  text-align: center;
+}
+
+.state-panel--error {
+  background-color: #f9e8e6;
+  border-color: #8c2d23;
+  color: #8c2d23;
+  text-align: left;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background-color: rgba(29, 45, 50, 0.62);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.modal-backdrop.is-open {
+  display: flex;
+}
+
+.modal-dialog {
+  width: 100%;
+  max-width: 640px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background-color: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 14px 34px rgba(29, 45, 50, 0.08);
+  border: 1px solid #d9d6cc;
+}
+
+.modal-dialog__img {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.modal-dialog__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.modal-dialog__body {
+  padding: 1.5rem;
+}
+
+.modal-dialog__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+/* Tropical Botanical & Frangipani Accent (Inner Pages) */
+.section-band--pattern {
+  position: relative;
+  overflow: hidden;
+}
+
+.section-band--pattern::before,
+.section-band--pattern::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: contain;
+  opacity: 0.22;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 320'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M390 15 C310 65, 255 125, 195 215' stroke='%231E4D58' stroke-width='4'/%3E%3Cpath d='M355 40 C305 22, 268 42, 250 75 C292 84, 330 68, 355 40 Z' fill='%231E4D58'/%3E%3Cpath d='M315 82 C255 72, 215 98, 198 135 C248 140, 290 118, 315 82 Z' fill='%233A7682'/%3E%3Cpath d='M265 135 C210 132, 172 162, 160 202 C210 200, 245 174, 265 135 Z' fill='%231E4D58'/%3E%3Cpath d='M345 78 C375 112, 372 155, 345 188 C320 156, 322 114, 345 78 Z' fill='%233A7682'/%3E%3Cpath d='M295 132 C332 158, 336 200, 312 238 C282 208, 280 165, 295 132 Z' fill='%231E4D58'/%3E%3Cg transform='translate(145,220)'%3E%3Cellipse cx='0' cy='-22' rx='10' ry='18' fill='%231E4D58'/%3E%3Cellipse cx='21' cy='-7' rx='10' ry='18' transform='rotate(72 21 -7)' fill='%231E4D58'/%3E%3Cellipse cx='13' cy='18' rx='10' ry='18' transform='rotate(144 13 18)' fill='%231E4D58'/%3E%3Cellipse cx='-13' cy='18' rx='10' ry='18' transform='rotate(-144 -13 18)' fill='%231E4D58'/%3E%3Cellipse cx='-21' cy='-7' rx='10' ry='18' transform='rotate(-72 -21 -7)' fill='%231E4D58'/%3E%3Ccircle cx='0' cy='0' r='7' fill='%239A5B2A'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+.section-band--pattern::before {
+  top: -12px;
+  right: -30px;
+  width: clamp(240px, 32vw, 400px);
+  height: 290px;
+  -webkit-mask-image: linear-gradient(225deg, rgba(0, 0, 0, 0.95) 35%, transparent 95%);
+  mask-image: linear-gradient(225deg, rgba(0, 0, 0, 0.95) 35%, transparent 95%);
+}
+
+.section-band--pattern::after {
+  bottom: -16px;
+  left: -30px;
+  width: clamp(220px, 28vw, 360px);
+  height: 260px;
+  transform: scale(-1, -1);
+  -webkit-mask-image: linear-gradient(225deg, rgba(0, 0, 0, 0.95) 35%, transparent 95%);
+  mask-image: linear-gradient(225deg, rgba(0, 0, 0, 0.95) 35%, transparent 95%);
+}
+
+.section-band--pattern > .container {
+  position: relative;
+  z-index: 1;
+}

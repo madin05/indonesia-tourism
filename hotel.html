@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar Hotel Favorit | Indonesian Tourism</title>
+  <meta name="description" content="Daftar hotel favorit di Indonesia beserta fasilitas lengkap, tarif per malam, alamat, dan informasi penting bagi wisatawan.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav-bar" aria-label="Navigasi Utama">
+        <a href="index.html" class="brand-mark">
+          <img src="assets/logo-color.png" alt="Indonesia Tourism" class="brand-logo brand-logo--color">
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="kebudayaan.html">Kebudayaan</a></li>
+          <li><a href="wisata.html">Tempat Wisata</a></li>
+          <li><a href="hotel.html" class="is-active" aria-current="page">Hotel</a></li>
+          <li><a href="transaksi.html" class="nav-cta">Reservasi</a></li>
+        </ul>
+
+        <button
+          type="button"
+          id="hamburger-btn"
+          class="hamburger-btn"
+          aria-label="Buka menu navigasi"
+          aria-expanded="false"
+          aria-controls="mobile-nav">
+          <span class="hamburger-lines" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </nav>
+    </div>
+
+    <div id="mobile-nav" class="mobile-nav">
+      <ul>
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="kebudayaan.html">Kebudayaan</a></li>
+        <li><a href="wisata.html">Tempat Wisata</a></li>
+        <li><a href="hotel.html" class="is-active" aria-current="page">Hotel</a></li>
+        <li><a href="transaksi.html" class="nav-cta">Reservasi Wisata</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <h1>Daftar Hotel Favorit</h1>
+        <p>
+          Pilihan hotel dan resor terpercaya di kawasan wisata utama Indonesia, lengkap dengan alamat jelas,
+          daftar fasilitas, tarif per malam, serta ketentuan menginap.
+        </p>
+      </div>
+    </section>
+
+    <section class="section-band section-band--pattern">
+      <div class="container">
+        <div class="filter-toolbar" role="region" aria-label="Filter dan urutan hotel">
+          <div class="search-controls">
+            <label for="hotel-city-filter" style="font-weight: 600; font-size: 0.9rem;">Wilayah:</label>
+            <select id="hotel-city-filter" class="select-control">
+              <option value="Semua">Semua Wilayah</option>
+              <option value="Bali">Bali</option>
+              <option value="Labuan Bajo">Labuan Bajo (NTT)</option>
+              <option value="Yogyakarta">Yogyakarta</option>
+              <option value="Danau Toba">Danau Toba</option>
+            </select>
+          </div>
+
+          <div class="search-controls">
+            <label for="hotel-sort" style="font-weight: 600; font-size: 0.9rem;">Urutkan:</label>
+            <select id="hotel-sort" class="select-control">
+              <option value="default">Rekomendasi</option>
+              <option value="price-asc">Harga Terendah</option>
+              <option value="price-desc">Harga Tertinggi</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="hotel-list" class="hotel-stack" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="assets/logo-white.png" alt="Indonesia Tourism" class="footer-logo">
+          <p>
+            Portal informasi kebudayaan etnik, destinasi wisata terbaik, daftar hotel favorit, dan pemesanan perjalanan di Indonesia.
+          </p>
+        </div>
+
+        <ul class="footer-links" aria-label="Tautan Halaman">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="kebudayaan.html">Kebudayaan</a></li>
+          <li><a href="wisata.html">Tempat Wisata</a></li>
+          <li><a href="hotel.html">Hotel</a></li>
+          <li><a href="transaksi.html">Reservasi</a></li>
+        </ul>
+      </div>
+      <div class="footer-bottom">
+        Indonesian Tourism &middot; 
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/catalog.js"></script>
+</body>
+</html>
